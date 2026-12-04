@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin · Self-hosting, automation & tech intel</title>
+<meta name="description" content="Justin's personal developer site: self-hosted tech intelligence, RSS automation, Linux servers and networking notes.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950}
+@media (prefers-color-scheme:light){:root{--bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--green:#1a7f37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:48px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:2rem;margin:0 0 6px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sub{color:var(--muted);margin:0}
+button.lang{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.9rem;white-space:nowrap}
+h2{font-size:1.15rem;margin:44px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2::before{content:"## ";color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:1.02rem}
+.card p{margin:6px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.status{font-size:.78rem;color:var(--green);margin-left:6px}
+ul{padding-left:20px}
+li{margin:4px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem;color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+[data-zh]{display:none}
+body.zh [data-en]{display:none}
+body.zh [data-zh]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Justin <span class="mono" style="color:var(--muted);font-size:1rem">@j7722685-bit</span></h1>
+    <p class="sub" data-en>Singapore · I tinker with Linux servers, networking and automation, and build small self-hosted tools that collect and filter tech information for me.</p>
+    <p class="sub" data-zh>新加坡 · 喜欢折腾 Linux 服务器、网络和自动化，自己搭一些小工具，帮我收集和筛选技术信息。</p>
+  </div>
+  <button class="lang" onclick="document.body.classList.toggle('zh')"><span data-en>中文</span><span data-zh>English</span></button>
+</header>
+
+<h2 data-en>Projects</h2><h2 data-zh>项目</h2>
+
+<div class="card">
+  <h3>Tech Intelligence Centre <span class="status">● running</span></h3>
+  <p data-en>A self-hosted collector that pulls 115 RSS/Atom feeds (open source, AI, networking, security, dev blogs) every 30 minutes, deduplicates and scores items, and writes a daily brief. A separate rule raises an alert only for critical issues that affect the software I actually run — OpenSSH, nginx, Docker, OpenWrt and the Linux kernel.</p>
+  <p data-zh>自建的信息采集器：每 30 分钟抓取 115 个 RSS/Atom 源（开源、AI、网络、安全、技术博客），去重打分后每天生成一份简报。另有一条规则，只在我实际在用的软件（OpenSSH、nginx、Docker、OpenWrt、Linux 内核）出现高危问题时才告警。</p>
+  <div class="tags"><span class="tag">Python</span><span class="tag">RSS / OPML</span><span class="tag">cron</span><span class="tag">CVE monitoring</span></div>
+</div>
+
+<div class="card">
+  <h3>Cross-web keyword radar <span class="status">● running</span></h3>
+  <p data-en>Daily research on a handful of keywords across Hacker News, GitHub, V2EX and YouTube, built on the open-source last30days research skill. I reviewed its code before installing and removed every path that touched browser cookies, keychains or tokens, so it only uses keyless public sources.</p>
+  <p data-zh>每天对几个关键词在 Hacker News、GitHub、V2EX、YouTube 上做调研，基于开源的 last30days 调研工具。安装前我审过代码，删掉了所有读取浏览器 Cookie、钥匙串和 Token 的路径，只用不需要密钥的公开数据源。</p>
+  <div class="tags"><span class="tag">Python</span><span class="tag">Public APIs</span><span class="tag">Security review</span></div>
+</div>
+
+<div class="card">
+  <h3>Weather-instrument paper tracker <span class="status">● running</span></h3>
+  <p data-en>A searchable library of journal papers on automatic weather observation equipment, refreshed daily from the Crossref API and sorted newest first, with a short summary next to each paper.</p>
+  <p data-zh>自动气象观测设备相关期刊论文库，每天通过 Crossref API 更新，按发表时间倒序排列，每篇附简短摘要。</p>
+  <div class="tags"><span class="tag">Crossref API</span><span class="tag">Meteorology</span><span class="tag">Automation</span></div>
+</div>
+
+<div class="card">
+  <h3>Free-tier VPS bootstrap <span class="status" style="color:var(--muted)">○ in progress</span></h3>
+  <p data-en>A one-shot shell script for setting up a fresh Always Free ARM cloud VM: system updates, firewall rules and a hardened service config. Tested locally, not yet run on a real instance.</p>
+  <p data-zh>给新开的 Always Free ARM 云主机用的一键初始化脚本：系统更新、防火墙规则和加固过的服务配置。本地测过，还没在真实实例上跑。</p>
+  <div class="tags"><span class="tag">Bash</span><span class="tag">Linux</span><span class="tag">ARM</span></div>
+</div>
+
+<h2 data-en>What I work with</h2><h2 data-zh>常用技术</h2>
+<ul>
+  <li data-en><b>Systems:</b> Linux, VPS hosting, Docker, systemd, cron</li>
+  <li data-zh><b>系统：</b>Linux、VPS、Docker、systemd、cron</li>
+  <li data-en><b>Networking:</b> DNS, reverse proxies (nginx), OpenWrt, Cloudflare</li>
+  <li data-zh><b>网络：</b>DNS、nginx 反向代理、OpenWrt、Cloudflare</li>
+  <li data-en><b>Code:</b> Python and shell scripts for scraping, APIs and automation</li>
+  <li data-zh><b>代码：</b>Python 和 Shell 脚本，做抓取、接口对接和自动化</li>
+  <li data-en><b>Currently learning:</b> building personal AI agents and better information pipelines</li>
+  <li data-zh><b>正在学：</b>搭建个人 AI Agent，做更好的信息流水线</li>
+</ul>
+
+<h2 data-en>How the intel pipeline works</h2><h2 data-zh>情报流水线怎么跑</h2>
+<pre class="mono">feeds.opml (115 sources)
+   │  every 30 min
+   ▼
+fetch ──► dedupe ──► score by topic & stack
+   │                      │
+   ▼                      ▼
+local archive        critical + affects my stack?
+   │                      │ yes
+   ▼                      ▼
+daily brief          instant alert</pre>
+
+<h2 data-en>Contact</h2><h2 data-zh>联系</h2>
+<p data-en>Find me on GitHub: <a href="https://github.com/j7722685-bit">github.com/j7722685-bit</a></p>
+<p data-zh>GitHub：<a href="https://github.com/j7722685-bit">github.com/j7722685-bit</a></p>
+
+<footer>© 2026 Justin · <span data-en>Static site, hosted on GitHub Pages. Non-commercial.</span><span data-zh>纯静态网站，托管在 GitHub Pages，非商业用途。</span></footer>
+</div>
+</body>
+</html>
