@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Justin · Self-hosting, automation & tech intel</title>
-<meta name="description" content="Justin's personal developer site: self-hosted tech intelligence, RSS automation, Linux servers and networking notes.">
+<meta name="description" content="Justin's personal developer site: self-hosted tech intelligence, RSS automation, Linux servers, networking and personal AI agents.">
+<link rel="canonical" href="https://justinsg.is-a.dev/">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justinsg.is-a.dev/">
+<meta property="og:title" content="Justin · Self-hosting, automation & tech intel">
+<meta property="og:description" content="Self-hosted tech intelligence, RSS automation, Linux servers, networking and personal AI agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2358a6ff' text-anchor='middle'%3EJ_%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950}
 @media (prefers-color-scheme:light){:root{--bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;--text:#1f2328;--muted:#59636e;--accent:#0969da;--green:#1a7f37}}
@@ -23,7 +30,14 @@ h2::before{content:"## ";color:var(--accent)}
 .card p{margin:6px 0 0;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
-.status{font-size:.78rem;color:var(--green);margin-left:6px}
+.status{font-size:.78rem;color:var(--green);margin-left:6px;font-weight:400}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px;flex:1}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--muted);font-size:.82rem}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:.92rem}
+button.lang:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){header{flex-direction:column}.wrap{padding-top:32px}}
 ul{padding-left:20px}
 li{margin:4px 0}
 pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem;color:var(--muted)}
@@ -40,13 +54,26 @@ body.zh [data-zh]{display:revert}
 <header>
   <div>
     <h1>Justin <span class="mono" style="color:var(--muted);font-size:1rem">@j7722685-bit</span></h1>
-    <p class="sub" data-en>Singapore · I tinker with Linux servers, networking and automation, and build small self-hosted tools that collect and filter tech information for me.</p>
-    <p class="sub" data-zh>新加坡 · 喜欢折腾 Linux 服务器、网络和自动化，自己搭一些小工具，帮我收集和筛选技术信息。</p>
+    <p class="sub" data-en>I tinker with Linux servers, networking and automation, and build small self-hosted tools that collect and filter tech information for me.</p>
+    <p class="sub" data-zh>喜欢折腾 Linux 服务器、网络和自动化，自己搭一些小工具，帮我收集和筛选技术信息。</p>
   </div>
-  <button class="lang" onclick="document.body.classList.toggle('zh')"><span data-en>中文</span><span data-zh>English</span></button>
+  <button class="lang" id="lang" aria-label="Switch language / 切换语言"><span data-en>中文</span><span data-zh>English</span></button>
 </header>
 
-<h2 data-en>Projects</h2><h2 data-zh>项目</h2>
+<div class="stats">
+  <div class="stat"><b>115</b><span data-en>RSS sources tracked</span><span data-zh>个订阅源</span></div>
+  <div class="stat"><b>30 min</b><span data-en>collection interval</span><span data-zh>采集间隔</span></div>
+  <div class="stat"><b>4</b><span data-en>tools in use</span><span data-zh>个工具在用</span></div>
+</div>
+<nav>
+  <a href="#projects" data-en>Projects</a><a href="#projects" data-zh>项目</a>
+  <a href="#stack" data-en>Stack</a><a href="#stack" data-zh>技术</a>
+  <a href="#pipeline" data-en>Pipeline</a><a href="#pipeline" data-zh>流水线</a>
+  <a href="#now" data-en>Now</a><a href="#now" data-zh>最近</a>
+  <a href="https://github.com/j7722685-bit">GitHub</a>
+</nav>
+
+<h2 id="projects" data-en>Projects</h2><h2 data-zh>项目</h2>
 
 <div class="card">
   <h3>Tech Intelligence Centre <span class="status">● running</span></h3>
@@ -70,13 +97,20 @@ body.zh [data-zh]{display:revert}
 </div>
 
 <div class="card">
+  <h3>AI context-load checker <span class="status">● running</span></h3>
+  <p data-en>A small local tool that scores how heavy an AI conversation has become (context usage, number of turns and topics, recent corrections) and estimates the risk of answer quality dropping. When the risk is high it writes a handoff memo so I can continue cleanly in a fresh chat. Runs entirely in the browser and stores nothing.</p>
+  <p data-zh>一个本地小工具：根据上下文用量、轮数、话题数和最近被纠正的次数，给 AI 对话的负载打分，估计回答质量下滑的风险。风险高时自动生成一份交接备忘，方便在新对话里接着聊。完全在浏览器里运行，不存任何数据。</p>
+  <div class="tags"><span class="tag">JavaScript</span><span class="tag">LLM workflow</span><span class="tag">Privacy-first</span></div>
+</div>
+
+<div class="card">
   <h3>Free-tier VPS bootstrap <span class="status" style="color:var(--muted)">○ in progress</span></h3>
   <p data-en>A one-shot shell script for setting up a fresh Always Free ARM cloud VM: system updates, firewall rules and a hardened service config. Tested locally, not yet run on a real instance.</p>
   <p data-zh>给新开的 Always Free ARM 云主机用的一键初始化脚本：系统更新、防火墙规则和加固过的服务配置。本地测过，还没在真实实例上跑。</p>
   <div class="tags"><span class="tag">Bash</span><span class="tag">Linux</span><span class="tag">ARM</span></div>
 </div>
 
-<h2 data-en>What I work with</h2><h2 data-zh>常用技术</h2>
+<h2 id="stack" data-en>What I work with</h2><h2 data-zh>常用技术</h2>
 <ul>
   <li data-en><b>Systems:</b> Linux, VPS hosting, Docker, systemd, cron</li>
   <li data-zh><b>系统：</b>Linux、VPS、Docker、systemd、cron</li>
@@ -88,7 +122,7 @@ body.zh [data-zh]{display:revert}
   <li data-zh><b>正在学：</b>搭建个人 AI Agent，做更好的信息流水线</li>
 </ul>
 
-<h2 data-en>How the intel pipeline works</h2><h2 data-zh>情报流水线怎么跑</h2>
+<h2 id="pipeline" data-en>How the intel pipeline works</h2><h2 data-zh>情报流水线怎么跑</h2>
 <pre class="mono">feeds.opml (115 sources)
    │  every 30 min
    ▼
@@ -100,11 +134,31 @@ local archive        critical + affects my stack?
    ▼                      ▼
 daily brief          instant alert</pre>
 
+<h2 id="now" data-en>Now</h2><h2 data-zh>最近在做</h2>
+<ul>
+  <li data-en>Running a personal AI agent that drafts with several models and cross-checks their answers before I act on them</li>
+  <li data-zh>用个人 AI Agent 干活：同一个问题交给几个模型分别回答，交叉核对后再用</li>
+  <li data-en>Tracking security advisories for my own stack (OpenWrt support policy, Linux kernel CVEs)</li>
+  <li data-zh>盯自己在用的软件的安全公告（OpenWrt 支持周期、Linux 内核 CVE）</li>
+  <li data-en>Learning Cloudflare Pages / Workers and least-privilege API tokens</li>
+  <li data-zh>在学 Cloudflare Pages / Workers，以及怎么给 API Token 只开最小权限</li>
+</ul>
+<p class="sub" style="font-size:.85rem"><span data-en>Last updated: December 2026</span><span data-zh>最后更新：2026 年 12 月</span></p>
+
 <h2 data-en>Contact</h2><h2 data-zh>联系</h2>
 <p data-en>Find me on GitHub: <a href="https://github.com/j7722685-bit">github.com/j7722685-bit</a></p>
 <p data-zh>GitHub：<a href="https://github.com/j7722685-bit">github.com/j7722685-bit</a></p>
 
 <footer>© 2026 Justin · <span data-en>Static site, hosted on GitHub Pages. Non-commercial.</span><span data-zh>纯静态网站，托管在 GitHub Pages，非商业用途。</span></footer>
 </div>
+<script>
+(function(){
+  var b=document.body,k='lang';
+  function set(zh){b.classList.toggle('zh',zh);document.documentElement.lang=zh?'zh-CN':'en';try{localStorage.setItem(k,zh?'zh':'en')}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem(k)}catch(e){}
+  set(saved?saved==='zh':/^zh/i.test(navigator.language||''));
+  document.getElementById('lang').addEventListener('click',function(){set(!b.classList.contains('zh'))});
+})();
+</script>
 </body>
 </html>
